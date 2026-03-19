@@ -1,0 +1,90 @@
+body {
+	margin: 0;
+	font-family: 'Segoe UI', sans-serif;
+	background: linear-gradient(135deg, #0f172a, #020617);
+	color: white;
+}
+
+/* layout */
+.container {
+	max-width: 1000px;
+	margin: auto;
+	padding: 20px;
+}
+
+/* hero */
+.hero {
+	text-align: center;
+	padding: 80px 20px;
+}
+
+	.hero h1 {
+		font-size: 3rem;
+		color:white
+	}
+
+	.hero p {
+		color: #94a3b8;
+	}
+
+/* sections */
+section {
+	margin-top: 40px;
+}
+
+h2 {
+	color: #38bdf8;
+}
+
+/* glass cards */
+.card {
+	backdrop-filter: blur(10px);
+	background: rgba(255,255,255,0.05);
+	padding: 20px;
+	border-radius: 16px;
+	margin-top: 15px;
+	transition: 0.3s;
+	animation: fadeUp 0.8s ease forwards;
+	opacity: 0;
+	white-space:pre-line;
+}
+
+	.card:hover {
+		transform: translateY(-5px) scale(1.02);
+	}
+
+/* skills */
+.skills span {
+	display: inline-block;
+	margin: 5px;
+	padding: 8px 12px;
+	background: rgba(255,255,255,0.1);
+	border-radius: 10px;
+}
+.profile-img {
+	width: 120px; /* 🔽 reduce size */
+	height: 120px; /* same as width */
+	border-radius: 50%; /* 🔵 makes it circle */
+	object-fit: cover; /* prevents stretching */
+	display: block;
+	margin: 0 auto 15px; /* center it */
+}
+/* animation */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* mobile */
+@media (max-width: 600px) {
+	.hero h1 {
+		font-size: 2rem;
+	}
+}
