@@ -51,7 +51,7 @@ export default function App() {
                         "Firebase",
                         "REST APIs",
                         "Web Scraping",
-                        "Python Automation",
+                        "Python Automation", 
                         "Scikit-learn",
                         "Pandas",
                         "NumPy",
