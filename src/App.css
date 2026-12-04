@@ -99,3 +99,27 @@ footer { text-align: center; padding: 60px 0 30px; font-size: 0.85rem; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .hero { animation: none; }
 }
+/* Skills as aligned rows */
+#skills .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#skills .panel {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+}
+
+#skills h3 { margin: 0; font-size: 1rem; }
+#skills .chips { margin: 0; }
+
+@media (max-width: 600px) {
+    #skills .panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}

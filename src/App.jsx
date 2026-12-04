@@ -16,10 +16,13 @@ const stats = [
 ];
 
 const skillGroups = [
-    { title: "Languages", items: ["Python", "SQL"] },
-    { title: "Data Platforms", items: ["Snowflake", "Databricks", "AWS"] },
-    { title: "Pipelines & DevOps", items: ["dbt", "Apache Airflow", "Docker", "Git CI/CD"] },
-    { title: "Analytics & AI", items: ["Power BI", "Tableau", "Streamlit", "OpenAI API"] },
+    { title: "Languages", items: ["Python", "SQL", "Jinja"] },
+    { title: "Cloud & Data Platforms", items: ["AWS S3", "Snowflake", "Databricks"] },
+    { title: "Data Engineering", items: ["dbt", "Apache Airflow", "ETL/ELT Pipelines", "Incremental Loading"] },
+    { title: "Data Modeling", items: ["Medallion Architecture", "Star Schema", "SCD Type 2", "One Big Table (OBT)", "Data Marts"] },
+    { title: "Data Quality & DevOps", items: ["dbt Tests", "Source Freshness Checks", "Docker", "Git", "CI/CD"] },
+    { title: "AI & Analytics", items: ["OpenAI API", "RAG", "Text-to-SQL", "LLM-based Sentiment Analysis", "Streamlit"] },
+    { title: "Visualization", items: ["Power BI", "Tableau"] },
 ];
 
 const projects = [
@@ -77,7 +80,7 @@ export default function App() {
     return (
         <div className="portfolio">
             <nav className="nav">
-                <a href="#top" className="logo">KP</a>
+                <a href="#top" className="logo">KRISHNAPRIYA M A</a>
                 <div className="nav-links">
                     {nav.map((n) => (
                         <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>
