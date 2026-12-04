@@ -2,168 +2,224 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import photo from "./assets/photo.jpeg";
 
+const EMAIL = "krishna7priyama@gmail.com";
+const GITHUB = "https://github.com/Krishnapriya777";
+const LINKEDIN = "https://www.linkedin.com/in/krishnapriya-m-a-9a9586342/";
+
+const nav = ["About", "Experience", "Projects", "Skills", "Education", "Contact"];
+
+const stats = [
+    { value: "10M+", label: "orders processed in one pipeline" },
+    { value: "80%", label: "faster pipeline runtime (Airbnb)" },
+    { value: "3", label: "end-to-end data projects" },
+    { value: "8.3", label: "B.Tech CGPA" },
+];
+
+const skillGroups = [
+    { title: "Languages", items: ["Python", "SQL"] },
+    { title: "Data Platforms", items: ["Snowflake", "Databricks", "AWS"] },
+    { title: "Pipelines & DevOps", items: ["dbt", "Apache Airflow", "Docker", "Git CI/CD"] },
+    { title: "Analytics & AI", items: ["Power BI", "Tableau", "Streamlit", "OpenAI API"] },
+];
+
+const projects = [
+    {
+        title: "Zomato AI Data Engineering Pipeline",
+        summary: "Cloud pipeline with LLM-powered analytics over food delivery data.",
+        flow: ["AWS S3", "Snowflake", "dbt", "OpenAI", "Streamlit"],
+        points: [
+            "Ingested 7 datasets from AWS S3 into Snowflake: 10M+ orders, 23M+ order items and 300K reviews.",
+            "Implemented Medallion architecture in dbt with staging, dimension, incremental fact and mart models.",
+            "Orchestrated daily runs with Apache Airflow.",
+            "Integrated sentiment analysis, RAG-based review analytics and Text-to-SQL using OpenAI.",
+        ],
+    },
+    {
+        title: "Walmart Data Engineering Pipeline",
+        summary: "Metadata-driven Medallion pipeline with history tracking.",
+        flow: ["Bronze", "Silver", "Gold", "STAR + OBT"],
+        points: [
+            "Processed 42K+ records across 6 datasets with incremental loading.",
+            "Built a STAR schema and One Big Table using metadata-driven Jinja SQL, with SCD Type 2 snapshots.",
+            "Configured data quality tests and source freshness checks.",
+            "Automated Databricks jobs, incremental runs and snapshots with Airflow DAGs.",
+        ],
+    },
+    {
+        title: "Airbnb Booking Data Warehouse",
+        summary: "Optimized warehouse that cut runtime from 15 minutes to 3.",
+        flow: ["AWS S3", "Snowflake", "dbt", "CI/CD"],
+        points: [
+            "Processed 50K+ bookings through a 3-layer Medallion pipeline.",
+            "Reduced runtime by 80% with timestamp-based filtering and optimized transformations.",
+            "Built a STAR schema with SCD Type 2 using dbt snapshots.",
+            "Added 15+ data quality tests with automated CI/CD deployment.",
+        ],
+    },
+];
+
 export default function App() {
     useEffect(() => {
-        const cards = document.querySelectorAll(".card");
-        cards.forEach((card, i) => {
-            card.style.animationDelay = `${i * 0.15}s`;
-        });
+        const observer = new IntersectionObserver(
+            (entries) =>
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                }),
+            { threshold: 0.1 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
     }, []);
 
     return (
-        <div className="container">
-            {/* HERO */}
-            <header className="hero">
-                <img src={photo} alt="Profile" className="profile-img" />
-                <h1>Krishnapriya M A</h1>
-                <p>B.Tech in Computer Science and Engineering</p>
-                <p>College of Engineering Trivandrum</p>
-            </header>
-
-            {/* ABOUT */}
-            <section>
-                <h2>About Me</h2>
-                <div className="card">
-                    Enthusiastic Computer Science graduate with a strong foundation in
-                    full-stack development, AI-driven applications, automation, and data
-                    analytics. Hands-on experience in building intelligent systems,
-                    scalable web applications, and workflow automation solutions with
-                    exposure to GenAI, computer vision, and blockchain concepts.
-                    Passionate about solving real-world problems through technology and
-                    continuously learning emerging technologies.
-                </div>
-            </section>
-
-            {/* SKILLS */}
-            <section>
-                <h2>Skills</h2>
-                <div className="card skills">
-                    {[
-                        "Python",
-                        "JavaScript",
-                        "C",
-                        "SQL",
-                        "React.js",
-                        "Node.js",
-                        "MongoDB",
-                        "Express.js",
-                        "Power BI",
-                        "Firebase",
-                        "REST APIs",
-                        "Web Scraping",
-                        "Python Automation", 
-                        "Scikit-learn",
-                        "Pandas",
-                        "NumPy",
-                        "GenAI",
-                        "Blockchain",
-                        "GitHub",
-                    ].map((s) => (
-                        <span key={s}>{s}</span>
+        <div className="portfolio">
+            <nav className="nav">
+                <a href="#top" className="logo">KP</a>
+                <div className="nav-links">
+                    {nav.map((n) => (
+                        <a key={n} href={`#${n.toLowerCase()}`}>{n}</a>
                     ))}
                 </div>
-            </section>
+            </nav>
 
-            {/* PROJECTS */}
-            <section>
-                <h2>Projects</h2>
-
-                <ProjectCard
-                    title="MERN Chat Application"
-                    description={`Built a full-stack real-time chat application using MongoDB, Express.js, React.js and Node.js with Socket.io for live messaging and authentication.
-
-Workflow:
-1. Designed REST APIs for authentication and messaging
-2. Implemented Socket.io for real-time communication
-3. Managed user sessions and MongoDB storage
-4. Built responsive frontend using React.js
-5. Integrated frontend and backend for seamless chat experience
-
-Tech Stack: MongoDB,React,Express, Node.js, Socket.io`}
-                />
-
-                <ProjectCard
-                    title="Centralised Scholarship Portal"
-                    description={`Developed a dynamic scholarship portal that filters opportunities based on student profiles.
-
-Workflow:
-1. Built profile-based scholarship filtering system
-2. Designed admin-controlled scholarship management
-3. Integrated Firebase for real-time database operations
-4. Implemented eligibility matching algorithms
-5. Tested and deployed the application
-
-Tech Stack: React.js, Firebase,Javascript`}
-                />
-
-                <ProjectCard
-                    title="Wickes Customer Review Web Scraping and Automation"
-                    description={`Developed a Python automation pipeline for extracting and analyzing SKU-level customer review data.
-
-Workflow:
-1. Scraped review data using Selenium and API-based extraction
-2. Processed and cleaned unstructured datasets using Pandas
-3. Extracted ratings, review counts, and sentiment indicators
-4. Automated filtering and reporting workflows
-5. Generated structured outputs for business analysis
-
-Tech Stack: Python, Selenium, APIs, Pandas, Web Scraping`}
-                />
-
-                <ProjectCard
-                    title="AI-Based Tile Image Comparison and Retrieval System"
-                    description={`Developed an AI-powered digital tile library for intelligent image comparison and similarity-based retrieval.
-
-Workflow:
-1. Processed and organized tile image datasets
-2. Extracted deep visual embeddings using DINO (Vision Transformer model)
-3. Applied cosine similarity on embedding vectors for similarity matching
-4. Built intelligent retrieval pipelines for pattern and texture comparison
-5. Optimized similarity search for scalable and faster retrieval
-
-Tech Stack: Python, DINO, Computer Vision, Image Embeddings, Scikit-learn`}
-                />
-
-                <ProjectCard
-                    title="AI-Powered Blockchain Content Ownership Verification System"
-                    description={`Built an intelligent digital ownership verification platform integrating AI similarity analysis and blockchain-ready verification workflows.
-
-Workflow:
-1. Generated SHA-based hashes for uploaded digital content
-2. Applied AI similarity analysis for plagiarism detection
-3. Implemented secure email-based authentication workflows
-4. Designed blockchain-ready timestamp verification logic
-5. Developed secure ownership validation and retrieval workflows
-
-Tech Stack: Python, AI Similarity Analysis, SHA Hashing, Blockchain Concepts`}
-                />
-            </section>
-
-            {/* CONTACT */}
-            <section>
-                <h2>Contact</h2>
-                <div className="card">
-                    <p>📧 krishna7priyama@gmail.com</p>
-                    <p>📞 8714764272</p>
-                    <p>
-                        <a href="https://github.com/Krishnapriya777">GitHub</a> |{" "}
-                        <a href="https://linkedin.com/in/krishnapriya-m-a-9a9586342/">
-                            LinkedIn
-                        </a>
-                    </p>
+            <header className="hero" id="top">
+                <img src={photo} alt="Krishnapriya M A" className="profile-img" />
+                <p className="eyebrow">Technical Business Analyst</p>
+                <h1>Krishnapriya M A</h1>
+                <p className="tagline">
+                    I turn raw data into reliable pipelines and clear insights that support
+                    better business decisions.
+                </p>
+                <div className="actions">
+                    <a href="#projects" className="btn primary">View my work</a>
+                    <a href={`mailto:${EMAIL}`} className="btn">Get in touch</a>
                 </div>
-            </section>
+            </header>
+
+            <div className="stats reveal">
+                {stats.map((s) => (
+                    <div className="panel" key={s.label}>
+                        <strong>{s.value}</strong>
+                        <span>{s.label}</span>
+                    </div>
+                ))}
+            </div>
+
+            <Section id="about" title="About Me">
+                <p className="panel">
+                    Technical Business Analyst with a B.Tech in Computer Science and hands-on
+                    experience in data engineering and analytics. Passionate about turning
+                    data into actionable insights. Skilled at building reliable data
+                    solutions, from preparing and structuring raw data to presenting clear
+                    findings.
+                </p>
+            </Section>
+
+            <Section id="experience" title="Experience">
+                <div className="timeline">
+                    <div className="panel">
+                        <h3>Technical Business Analyst</h3>
+                        <p>J&J Global Sourcing LLP · July 2026 – Present</p>
+                    </div>
+                    <div className="panel">
+                        <h3>Intern</h3>
+                        <p>J&J Global Sourcing LLP · December 2025 – July 2026</p>
+                    </div>
+                </div>
+            </Section>
+
+            <Section id="projects" title="Projects">
+                {projects.map((p) => (
+                    <ProjectCard key={p.title} {...p} />
+                ))}
+            </Section>
+
+            <Section id="skills" title="Skills">
+                <div className="grid">
+                    {skillGroups.map((g) => (
+                        <div className="panel" key={g.title}>
+                            <h3>{g.title}</h3>
+                            <div className="chips">
+                                {g.items.map((s) => <span key={s}>{s}</span>)}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+
+            <Section id="education" title="Education">
+                <div className="timeline">
+                    <div className="panel">
+                        <h3>B.Tech in Computer Science and Engineering</h3>
+                        <p>College of Engineering Trivandrum · 2022 – 2026 · CGPA 8.3</p>
+                    </div>
+                    <div className="panel">
+                        <h3>Senior Secondary (Class XII)</h3>
+                        <p>Palghat Lions School · 2020 – 2022 · 97%</p>
+                    </div>
+                    <div className="panel">
+                        <h3>Secondary (Class X)</h3>
+                        <p>Palghat Lions School · 2020 · 95.6%</p>
+                    </div>
+                </div>
+            </Section>
+
+            <Section id="leadership" title="Leadership & Activities">
+                <div className="grid">
+                    <div className="panel">
+                        <h3>IEDC CET</h3>
+                        <p>Marketing Sub-Panel Member. Helped promote IEDC Summit 2023, which attracted 10,000+ attendees.</p>
+                    </div>
+                    <div className="panel">
+                        <h3>Helping Hands Organisation (H2O)</h3>
+                        <p>Executive Member. Helped plan social initiatives, volunteering and fundraising events.</p>
+                    </div>
+                </div>
+            </Section>
+
+            <Section id="contact" title="Let's Connect">
+                <div className="actions">
+                    <a href={`mailto:${EMAIL}`} className="btn primary">Email me</a>
+                    <a href={LINKEDIN} className="btn" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href={GITHUB} className="btn" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+            </Section>
+
+            <footer>© {new Date().getFullYear()} Krishnapriya M A</footer>
         </div>
     );
 }
 
-function ProjectCard({ title, description }) {
+function Section({ id, title, children }) {
+    return (
+        <section id={id} className="reveal">
+            <h2>{title}</h2>
+            {children}
+        </section>
+    );
+}
+
+function ProjectCard({ title, summary, flow, points }) {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className="card" onClick={() => setOpen(!open)}>
+        <article className="panel project">
             <h3>{title}</h3>
-            {open && <p>{description}</p>}
-        </div>
+            <p>{summary}</p>
+            <div className="flow">
+                {flow.map((step) => <span key={step}>{step}</span>)}
+            </div>
+            {open && (
+                <ul>
+                    {points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+            )}
+            <button className="btn" onClick={() => setOpen(!open)} aria-expanded={open}>
+                {open ? "Hide details" : "View details"}
+            </button>
+        </article>
     );
 }
